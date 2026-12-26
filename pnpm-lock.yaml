@@ -232,14 +232,11 @@ packages:
   '@lonyi/lloom-core@0.13.1':
     resolution: {integrity: sha512-6w4m0vq6xN8IB7vr8RmNH64R9lhcrGnVJI+6Cm+hookph5/qeO+zjFzATPigNa+6raZCoMs9w4GwHdrmv/mqRA==}
 
-  '@lonyi/lloom-drawing-protocol@0.1.0':
-    resolution: {integrity: sha512-k3+25ZvJeGbm0KEwgcgHpkvSwez+vI2DmB81hm9rG6sEIG/fO/XVESbxVUvqgXQfw2WZLtC7odl5so9OIzI8+w==}
-
   '@lonyi/lloom-drawing-protocol@0.1.1':
     resolution: {integrity: sha512-s98dAQW5P857sz3WZtfgccfbjJEpwCPZ3psbw54KmQXexUBiSAY2VgbSbAxlOyhWWekDJTnFPN9pDeyhzjghUw==}
 
   '@lonyi/lloom-drawing@1.0.3':
-    resolution: {integrity: sha512-+5M14NJ4Q1ZU3xEGpSzU1uyiDJm2O3y6y8w14Xn42pGwoUAeBUZppflLFHM1i7x1b6yFvF7m0Nb2N5nxcRphyA==}
+    resolution: {integrity: sha512-YK9jEViaK21mTirkpewEyKIRTGEzzT5DZgQzOr8EFgK+XGeGL1vnBD3BOgYbeGPkn4VB10Z+4epfq9+XiPvyGQ==}
 
   '@lonyi/lloom-extension-api@0.3.2':
     resolution: {integrity: sha512-TS99f8IOpWn/Ksq42g9pg/g97zJ5WCCqqXdIZxmCjpQEKlneNRukm68zaw82SQ2lm16nwi6AAKYbs/o6stiVww==}
@@ -248,7 +245,7 @@ packages:
     resolution: {integrity: sha512-V3O4Ot4ujZeB7EHgepfSTQZrqY8v82Si46ltr0nR8LsqyF1/wSMxFUEUZpxKPFP14/nKvtFM656VFxP9xX6U8g==}
 
   '@lonyi/lloom-renderer-svg@0.6.6':
-    resolution: {integrity: sha512-H/A/qL4HQGaGMMrC+hytKI1f51ugkWTY/6+YpG+OEfxTRmM94D2QX6T0/wp0t2u2hRxEZaRMsh8VX/9Jdm+n1g==}
+    resolution: {integrity: sha512-H5fgTeu8pXpFLdUnd5nn+LLDXCUhAjnjINqxn0Cyq1FCikMiEGaxCYz300PjcImLhn3oFL/bEe2iBcQ4oz14Bw==}
 
   '@lonyi/lloom-scene@0.3.1':
     resolution: {integrity: sha512-x18uJ1D7RtL1zl88qhKf6USKXkmNEWFi4FVX7c+TUzmf4VLVp0YJvRm8Q7v7MNY4OuurQBHem8ZaN3EtlWf1cg==}
@@ -350,13 +347,11 @@ snapshots:
     dependencies:
       '@lonyi/lloom-extension-api': 0.3.2
 
-  '@lonyi/lloom-drawing-protocol@0.1.0': {}
-
   '@lonyi/lloom-drawing-protocol@0.1.1': {}
 
   '@lonyi/lloom-drawing@1.0.3':
     dependencies:
-      '@lonyi/lloom-drawing-protocol': 0.1.0
+      '@lonyi/lloom-drawing-protocol': 0.1.1
       '@lonyi/lloom-scene': 0.3.1
       svgpath: 2.6.0
 
@@ -369,7 +364,7 @@ snapshots:
   '@lonyi/lloom-renderer-svg@0.6.6':
     dependencies:
       '@lonyi/lloom-core': 0.13.1
-      '@lonyi/lloom-drawing-protocol': 0.1.0
+      '@lonyi/lloom-drawing-protocol': 0.1.1
       '@lonyi/lloom-scene': 0.3.1
 
   '@lonyi/lloom-scene@0.3.1':
