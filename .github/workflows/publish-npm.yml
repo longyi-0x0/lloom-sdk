@@ -1,0 +1,55 @@
+name: Publish SDK to npm
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'longyi-0x0/lloom-sdk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm run typecheck
+      - run: pnpm run test:pack
+      - name: Publish new versions in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_RELEASE_TOKEN }}
+        run: |
+          archive_dir=$(mktemp -d)
+          trap 'rm -rf "$archive_dir"' EXIT
+          for package in project editor tools sdk; do
+            manifest="packages/$package/package.json"
+            spec=$(jq -er '.name + "@" + .version' "$manifest")
+            if npm view --json "$spec" version > "$archive_dir/view.json" 2> "$archive_dir/view.log"; then
+              jq -e --arg expected "${spec##*@}" '. == $expected' "$archive_dir/view.json" >/dev/null
+              echo "Already published: $spec"
+              continue
+            elif ! jq -e '.error.code == "E404"' "$archive_dir/view.json" >/dev/null; then
+              cat "$archive_dir/view.log" >&2
+              exit 1
+            fi
+
+            pnpm --dir "packages/$package" pack --pack-destination "$archive_dir"
+            npm publish "$archive_dir"/*.tgz --access public --provenance
+            rm "$archive_dir"/*.tgz
+          done

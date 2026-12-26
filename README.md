@@ -16,9 +16,9 @@ SDK 通过 npm 依赖接入 [lloom-lang](https://github.com/longyi-0x0/lloom-lan
 以下代码可在构建后的仓库根目录用 `node --input-type=module` 运行。
 
 ```js
-import { EditorSession, projectSizeResolver, readDesignProject, svg } from "@lonyi/lloom-sdk";
+import { createEditor, openProject, render } from "@lonyi/lloom-sdk";
 
-const project = readDesignProject(JSON.stringify({
+const { documentOptions } = openProject(JSON.stringify({
   name: "Demo",
   platforms: { Web: { surface: { width: 320, height: 200 } } },
 }));
@@ -27,13 +27,15 @@ const source = `
 @viewport("Web")
 region Home { layer Main { rect card (12, 12, 80, 40) } }
 `;
-const session = new EditorSession(source, {
+const session = createEditor(source, {
   onChange(next) { console.log(next); },
-  documentOptions: { resolveRegionSize: projectSizeResolver(project.platforms) },
-}, {});
+  documentOptions,
+});
 const { document } = session.resolveDocument();
-console.log(svg.renderPlan(document).markup);
+console.log(render(document).markup);
 ```
+
+只用其中一项能力时，可从 `@lonyi/lloom-sdk/lang`、`/scene`、`/drawing`、`/svg`、`/canvas`、`/editor`、`/project` 或 `/tools` 导入。只需安装某项能力的应用可直接依赖相应的底层 npm 包。
 
 Node.js 宿主可用 `@lonyi/lloom-project/node` 的 `findProjectConfig` 从设计文件路径向上查找工程配置。编辑会话通过 `onChange` 将变更交给宿主保存。
 

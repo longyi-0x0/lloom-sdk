@@ -10,12 +10,13 @@ import { findProjectConfig } from "@lonyi/lloom-project/node";
 
 const require = createRequire(import.meta.url);
 const implementations = { ESM: sdk, CommonJS: require("@lonyi/lloom-sdk") };
+const config = '{"name":"Demo","platforms":{"Web":{"surface":{"width":320,"height":200}}}}';
+const source = '@page("Home") @viewport("Web") region Home { layer Main { rect Card (12,12,80,40) } }';
 
 for (const [format, api] of Object.entries(implementations)) {
   test(`${format} renders a project viewport through the SDK`, () => {
     const { EditorSession, core, scene, drawing, svg, readDesignProject, projectSizeResolver } = api;
-    const { platforms } = readDesignProject('{"name":"Demo","platforms":{"Web":{"surface":{"width":320,"height":200}}}}');
-    const source = '@page("Home") @viewport("Web") region Home { layer Main { rect Card (12,12,80,40) } }';
+    const { platforms } = readDesignProject(config);
     const options = { resolveRegionSize: projectSizeResolver(platforms) };
     const editor = new EditorSession(source, { onChange() {}, documentOptions: options }, {});
     const { document } = editor.resolveDocument();
@@ -24,11 +25,26 @@ for (const [format, api] of Object.entries(implementations)) {
     const commands = drawing.compileDrawing(scene.compileScene(document));
     assert.match(svg.renderDrawingSvg(commands), /viewBox="0 0 320 200"/);
   });
+
+  test(`${format} opens a project, edits and renders a document with the SDK helpers`, () => {
+    const { project, documentOptions } = api.openProject(config);
+    const session = api.createEditor(source, { onChange() {}, documentOptions });
+    assert.equal(project.name, "Demo");
+    assert.match(api.render(session.resolveDocument().document).markup, /viewBox="0 0 320 200"/);
+  });
 }
 
-test("Canvas renderer is available from its own ESM and CommonJS entry", () => {
+test("each SDK subpath works in ESM and CommonJS", async () => {
+  const entries = {
+    lang: "readDocument", scene: "compileScene", drawing: "compileDrawing", svg: "renderPlan",
+    canvas: "createCanvasRenderer", editor: "EditorSession", project: "readDesignProject", tools: "ToolRegistry",
+  };
+  for (const [entry, api] of Object.entries(entries)) {
+    const name = `@lonyi/lloom-sdk/${entry}`;
+    assert.equal(typeof (await import(name))[api], "function");
+    assert.equal(typeof require(name)[api], "function");
+  }
   assert.equal(typeof createCanvasRenderer, "function");
-  assert.equal(typeof require("@lonyi/lloom-sdk/canvas").createCanvasRenderer, "function");
 });
 
 test("tool registry dispatches standard definitions and rejects duplicate and unknown names", async () => {

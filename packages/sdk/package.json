@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@lonyi/lloom-core": "0.13.0",
-    "@lonyi/lloom-drawing": "1.0.1",
+    "@lonyi/lloom-drawing": "1.0.2",
     "@lonyi/lloom-editor": "workspace:*",
     "@lonyi/lloom-project": "workspace:*",
-    "@lonyi/lloom-renderer-canvas": "0.1.1",
-    "@lonyi/lloom-renderer-svg": "0.6.4",
+    "@lonyi/lloom-renderer-canvas": "0.1.2",
+    "@lonyi/lloom-renderer-svg": "0.6.5",
     "@lonyi/lloom-scene": "0.3.0",
     "@lonyi/lloom-tools": "workspace:*"
   },
@@ -39,6 +39,76 @@
         "types": "./dist/canvas.d.cts",
         "default": "./dist/canvas.cjs"
       }
+    },
+    "./lang": {
+      "import": {
+        "types": "./dist/lang.d.ts",
+        "default": "./dist/lang.js"
+      },
+      "require": {
+        "types": "./dist/lang.d.cts",
+        "default": "./dist/lang.cjs"
+      }
+    },
+    "./scene": {
+      "import": {
+        "types": "./dist/scene.d.ts",
+        "default": "./dist/scene.js"
+      },
+      "require": {
+        "types": "./dist/scene.d.cts",
+        "default": "./dist/scene.cjs"
+      }
+    },
+    "./drawing": {
+      "import": {
+        "types": "./dist/drawing.d.ts",
+        "default": "./dist/drawing.js"
+      },
+      "require": {
+        "types": "./dist/drawing.d.cts",
+        "default": "./dist/drawing.cjs"
+      }
+    },
+    "./svg": {
+      "import": {
+        "types": "./dist/svg.d.ts",
+        "default": "./dist/svg.js"
+      },
+      "require": {
+        "types": "./dist/svg.d.cts",
+        "default": "./dist/svg.cjs"
+      }
+    },
+    "./editor": {
+      "import": {
+        "types": "./dist/editor.d.ts",
+        "default": "./dist/editor.js"
+      },
+      "require": {
+        "types": "./dist/editor.d.cts",
+        "default": "./dist/editor.cjs"
+      }
+    },
+    "./project": {
+      "import": {
+        "types": "./dist/project.d.ts",
+        "default": "./dist/project.js"
+      },
+      "require": {
+        "types": "./dist/project.d.cts",
+        "default": "./dist/project.cjs"
+      }
+    },
+    "./tools": {
+      "import": {
+        "types": "./dist/tools.d.ts",
+        "default": "./dist/tools.js"
+      },
+      "require": {
+        "types": "./dist/tools.d.cts",
+        "default": "./dist/tools.cjs"
+      }
     }
   },
   "files": [
@@ -46,7 +116,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node ../../scripts/build-package.mjs index canvas",
+    "build": "node ../../scripts/build-package.mjs index canvas lang scene drawing svg editor project tools",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prepack": "pnpm run build"
   }
