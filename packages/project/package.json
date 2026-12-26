@@ -1,0 +1,29 @@
+{
+  "name": "@lonyi/lloom-project",
+  "version": "0.1.0",
+  "description": "Design project configuration, viewports, and host sizing for lloom",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/longyi-0x0/lloom-sdk.git",
+    "directory": "packages/project"
+  },
+  "dependencies": {
+    "@lonyi/lloom-core": "0.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.cts",
+      "default": "./src/index.cjs"
+    },
+    "./node": {
+      "types": "./src/node.d.mts",
+      "default": "./src/node.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "LICENSE"
+  ]
+}
