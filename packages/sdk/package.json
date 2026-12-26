@@ -1,6 +1,6 @@
 {
   "name": "@lonyi/lloom-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The lloom developer SDK for design projects, editing, and rendering",
   "license": "MIT",
   "type": "module",
@@ -10,13 +10,13 @@
     "directory": "packages/sdk"
   },
   "dependencies": {
-    "@lonyi/lloom-core": "0.13.0",
-    "@lonyi/lloom-drawing": "1.0.2",
+    "@lonyi/lloom-core": "0.13.1",
+    "@lonyi/lloom-drawing": "1.0.3",
     "@lonyi/lloom-editor": "workspace:*",
     "@lonyi/lloom-project": "workspace:*",
-    "@lonyi/lloom-renderer-canvas": "0.1.2",
-    "@lonyi/lloom-renderer-svg": "0.6.5",
-    "@lonyi/lloom-scene": "0.3.0",
+    "@lonyi/lloom-renderer-canvas": "0.1.3",
+    "@lonyi/lloom-renderer-svg": "0.6.6",
+    "@lonyi/lloom-scene": "0.3.1",
     "@lonyi/lloom-tools": "workspace:*"
   },
   "exports": {

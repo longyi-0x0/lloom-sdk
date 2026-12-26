@@ -13,7 +13,7 @@
     "test:pack": "node scripts/test-pack.mjs"
   },
   "devDependencies": {
-    "@lonyi/lloom-core": "0.13.0",
+    "@lonyi/lloom-core": "0.13.1",
     "@lonyi/lloom-editor": "workspace:*",
     "@lonyi/lloom-project": "workspace:*",
     "@lonyi/lloom-sdk": "workspace:*",

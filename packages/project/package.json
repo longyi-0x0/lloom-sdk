@@ -1,6 +1,6 @@
 {
   "name": "@lonyi/lloom-project",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design project configuration, viewports, and host sizing for lloom",
   "license": "MIT",
   "type": "module",
@@ -10,7 +10,7 @@
     "directory": "packages/project"
   },
   "dependencies": {
-    "@lonyi/lloom-core": "0.13.0"
+    "@lonyi/lloom-core": "0.13.1"
   },
   "exports": {
     ".": {

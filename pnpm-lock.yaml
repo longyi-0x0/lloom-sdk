@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@lonyi/lloom-core':
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.13.1
+        version: 0.13.1
       '@lonyi/lloom-editor':
         specifier: workspace:*
         version: link:packages/editor
@@ -33,23 +33,23 @@ importers:
   packages/editor:
     dependencies:
       '@lonyi/lloom-core':
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.13.1
+        version: 0.13.1
 
   packages/project:
     dependencies:
       '@lonyi/lloom-core':
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.13.1
+        version: 0.13.1
 
   packages/sdk:
     dependencies:
       '@lonyi/lloom-core':
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.13.1
+        version: 0.13.1
       '@lonyi/lloom-drawing':
-        specifier: 1.0.2
-        version: 1.0.2
+        specifier: 1.0.3
+        version: 1.0.3
       '@lonyi/lloom-editor':
         specifier: workspace:*
         version: link:../editor
@@ -57,14 +57,14 @@ importers:
         specifier: workspace:*
         version: link:../project
       '@lonyi/lloom-renderer-canvas':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.3
+        version: 0.1.3
       '@lonyi/lloom-renderer-svg':
-        specifier: 0.6.5
-        version: 0.6.5
+        specifier: 0.6.6
+        version: 0.6.6
       '@lonyi/lloom-scene':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@lonyi/lloom-tools':
         specifier: workspace:*
         version: link:../tools
@@ -229,26 +229,29 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lonyi/lloom-core@0.13.0':
-    resolution: {integrity: sha512-YpbyosXyXE8IDbWyUkyV3EocFkzxfOWA4gNLmUrLW6Qu5dyGM8VpIYDN+3Fw8Wk6qzXx8rIfvaX+XNj2YNVygg==}
+  '@lonyi/lloom-core@0.13.1':
+    resolution: {integrity: sha512-6w4m0vq6xN8IB7vr8RmNH64R9lhcrGnVJI+6Cm+hookph5/qeO+zjFzATPigNa+6raZCoMs9w4GwHdrmv/mqRA==}
 
   '@lonyi/lloom-drawing-protocol@0.1.0':
     resolution: {integrity: sha512-k3+25ZvJeGbm0KEwgcgHpkvSwez+vI2DmB81hm9rG6sEIG/fO/XVESbxVUvqgXQfw2WZLtC7odl5so9OIzI8+w==}
 
-  '@lonyi/lloom-drawing@1.0.2':
-    resolution: {integrity: sha512-WbpvPv8DK4bDpxt6+fWxxX/cfXFxrVttT9DbZFWDtGdXn2NhFVB4YJTj7BwiX0yxO6Lf8qlyV2VnbBo56vyrFw==}
+  '@lonyi/lloom-drawing-protocol@0.1.1':
+    resolution: {integrity: sha512-s98dAQW5P857sz3WZtfgccfbjJEpwCPZ3psbw54KmQXexUBiSAY2VgbSbAxlOyhWWekDJTnFPN9pDeyhzjghUw==}
 
-  '@lonyi/lloom-extension-api@0.3.1':
-    resolution: {integrity: sha512-uDzewf5F8uJdrMdGHRCbOdM3PSdrVnDA2bYNhO782BgiGyBFKOg7sqN/M642icZi84yNaWgM+A1H4J9Lhard+Q==}
+  '@lonyi/lloom-drawing@1.0.3':
+    resolution: {integrity: sha512-+5M14NJ4Q1ZU3xEGpSzU1uyiDJm2O3y6y8w14Xn42pGwoUAeBUZppflLFHM1i7x1b6yFvF7m0Nb2N5nxcRphyA==}
 
-  '@lonyi/lloom-renderer-canvas@0.1.2':
-    resolution: {integrity: sha512-0+1vUihk4PTbSAY8FEWvLPFVQbB2iD36PGdTaYUfbA1/EKdFT3nZ6sos7qnsIp9troxF0oUggaijW15Mffj/qw==}
+  '@lonyi/lloom-extension-api@0.3.2':
+    resolution: {integrity: sha512-TS99f8IOpWn/Ksq42g9pg/g97zJ5WCCqqXdIZxmCjpQEKlneNRukm68zaw82SQ2lm16nwi6AAKYbs/o6stiVww==}
 
-  '@lonyi/lloom-renderer-svg@0.6.5':
-    resolution: {integrity: sha512-981VtUVHN84YpXy06fkj4gGP4R3pZjhQFl1YJjKUhPmbdEwsUe5akLCN5zuSwrpYLc1C2XKdwdIreeANKMzrPg==}
+  '@lonyi/lloom-renderer-canvas@0.1.3':
+    resolution: {integrity: sha512-V3O4Ot4ujZeB7EHgepfSTQZrqY8v82Si46ltr0nR8LsqyF1/wSMxFUEUZpxKPFP14/nKvtFM656VFxP9xX6U8g==}
 
-  '@lonyi/lloom-scene@0.3.0':
-    resolution: {integrity: sha512-WvMHN5olKI6GPN9++e5TA0fYu8ymwimvnSjKLafj6As2TVizIYtoEJFDOn1BDDsudFIu5qFhuBbHxah1Zr5Qxg==}
+  '@lonyi/lloom-renderer-svg@0.6.6':
+    resolution: {integrity: sha512-H/A/qL4HQGaGMMrC+hytKI1f51ugkWTY/6+YpG+OEfxTRmM94D2QX6T0/wp0t2u2hRxEZaRMsh8VX/9Jdm+n1g==}
+
+  '@lonyi/lloom-scene@0.3.1':
+    resolution: {integrity: sha512-x18uJ1D7RtL1zl88qhKf6USKXkmNEWFi4FVX7c+TUzmf4VLVp0YJvRm8Q7v7MNY4OuurQBHem8ZaN3EtlWf1cg==}
 
   esbuild@0.25.12:
     resolution: {integrity: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==}
@@ -343,33 +346,35 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@lonyi/lloom-core@0.13.0':
+  '@lonyi/lloom-core@0.13.1':
     dependencies:
-      '@lonyi/lloom-extension-api': 0.3.1
+      '@lonyi/lloom-extension-api': 0.3.2
 
   '@lonyi/lloom-drawing-protocol@0.1.0': {}
 
-  '@lonyi/lloom-drawing@1.0.2':
+  '@lonyi/lloom-drawing-protocol@0.1.1': {}
+
+  '@lonyi/lloom-drawing@1.0.3':
     dependencies:
       '@lonyi/lloom-drawing-protocol': 0.1.0
-      '@lonyi/lloom-scene': 0.3.0
+      '@lonyi/lloom-scene': 0.3.1
       svgpath: 2.6.0
 
-  '@lonyi/lloom-extension-api@0.3.1': {}
+  '@lonyi/lloom-extension-api@0.3.2': {}
 
-  '@lonyi/lloom-renderer-canvas@0.1.2':
+  '@lonyi/lloom-renderer-canvas@0.1.3':
     dependencies:
+      '@lonyi/lloom-drawing-protocol': 0.1.1
+
+  '@lonyi/lloom-renderer-svg@0.6.6':
+    dependencies:
+      '@lonyi/lloom-core': 0.13.1
       '@lonyi/lloom-drawing-protocol': 0.1.0
+      '@lonyi/lloom-scene': 0.3.1
 
-  '@lonyi/lloom-renderer-svg@0.6.5':
+  '@lonyi/lloom-scene@0.3.1':
     dependencies:
-      '@lonyi/lloom-core': 0.13.0
-      '@lonyi/lloom-drawing-protocol': 0.1.0
-      '@lonyi/lloom-scene': 0.3.0
-
-  '@lonyi/lloom-scene@0.3.0':
-    dependencies:
-      '@lonyi/lloom-core': 0.13.0
+      '@lonyi/lloom-core': 0.13.1
 
   esbuild@0.25.12:
     optionalDependencies:
