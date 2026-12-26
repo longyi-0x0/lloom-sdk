@@ -1,6 +1,10 @@
 name: Publish SDK to npm
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/*/package.json'
   workflow_dispatch:
 
 permissions:
@@ -39,10 +43,20 @@ jobs:
           trap 'rm -rf "$archive_dir"' EXIT
           for package in project editor tools sdk; do
             manifest="packages/$package/package.json"
-            spec=$(jq -er '.name + "@" + .version' "$manifest")
-            if npm view --json "$spec" version > "$archive_dir/view.json" 2> "$archive_dir/view.log"; then
+            name=$(jq -er '.name' "$manifest")
+            version=$(jq -er '.version' "$manifest")
+            spec="$name@$version"
+            if npm view --prefer-online --json "$spec" version > "$archive_dir/view.json" 2> "$archive_dir/view.log"; then
               jq -e --arg expected "${spec##*@}" '. == $expected' "$archive_dir/view.json" >/dev/null
               echo "Already published: $spec"
+              continue
+            elif ! jq -e '.error.code == "E404"' "$archive_dir/view.json" >/dev/null; then
+              cat "$archive_dir/view.log" >&2
+              exit 1
+            fi
+
+            if npm view --prefer-online --json "$name@>$version" version > "$archive_dir/view.json" 2> "$archive_dir/view.log"; then
+              echo "A newer version of $name is already published. Skipping $spec."
               continue
             elif ! jq -e '.error.code == "E404"' "$archive_dir/view.json" >/dev/null; then
               cat "$archive_dir/view.log" >&2
@@ -52,4 +66,19 @@ jobs:
             pnpm --dir "packages/$package" pack --pack-destination "$archive_dir"
             npm publish "$archive_dir"/*.tgz --access public --provenance
             rm "$archive_dir"/*.tgz
+
+            # Wait until the registry exposes the published version to dependent packages.
+            for attempt in {1..60}; do
+              if npm view --prefer-online --json "$spec" dist.tarball > "$archive_dir/view.json" 2> "$archive_dir/view.log" &&
+                  tarball=$(jq -er 'select(type == "string" and startswith("https://registry.npmjs.org/"))' "$archive_dir/view.json") &&
+                  curl --fail --silent --max-time 10 --output /dev/null "$tarball"; then
+                break
+              fi
+              if [[ "$attempt" == 60 ]]; then
+                cat "$archive_dir/view.log" >&2
+                echo "The registry still does not expose $spec" >&2
+                exit 1
+              fi
+              sleep 5
+            done
           done
