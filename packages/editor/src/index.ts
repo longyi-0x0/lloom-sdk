@@ -167,7 +167,12 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
       selectedLayer = id;
       return { ...layer, id, elements: [] };
     });
-    this.commitSource(writeDocument(mergeEditedVisible(document, this.state.stateId, layers), this.options.documentOptions));
+    const candidate = writeDocument(mergeEditedVisible(document, this.state.stateId, layers), this.options.documentOptions);
+    const validationOptions = document.conditions?.length
+      ? { ...this.options.documentOptions, conditions: Object.fromEntries(document.conditions.map(item => [item.name, item.selected])) }
+      : this.options.documentOptions;
+    readDocument(candidate, undefined, validationOptions);
+    this.commitSource(candidate);
     return selectedLayer;
   }
 

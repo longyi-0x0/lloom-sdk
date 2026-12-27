@@ -141,3 +141,25 @@ test("host canvas sizes survive layer edits and undo", async () => {
   const { document } = session.resolveDocument();
   assert.deepEqual([document.width, document.height, document.layers[0].name], [300, 200, "Renamed"]);
 });
+
+test("layer edits validate imported documents before notifying the host", () => {
+  const source = `import { Icon } from "./icon.lloom"
+region App (20, 20) {
+  layer Main { rect hit (0, 0, 5, 5) }
+  on click Main.hit -> jump
+}`;
+  let changes = 0;
+  const session = new EditorSession(source, {
+    onChange() { changes++; },
+    documentOptions: {
+      resolveImport(specifier) {
+        assert.equal(specifier, "./icon.lloom");
+        return { id: "icon.lloom", source: "region Icon (5, 5) { layer Main {} }" };
+      },
+    },
+  }, {});
+  const [{ id }] = session.resolveDocument().layers;
+  assert.throws(() => session.editLayers([{ id, elements: [] }]), /未知事件目标 Main\.hit/);
+  assert.equal(changes, 0);
+  assert.match(session.data, /rect hit/);
+});
