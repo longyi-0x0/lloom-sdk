@@ -163,3 +163,47 @@ region App (20, 20) {
   assert.equal(changes, 0);
   assert.match(session.data, /rect hit/);
 });
+
+test("history survives changing views, editing shared layers and reopening the same file", async () => {
+  const { EditorHistory } = require("@lonyi/lloom-editor");
+  const source = `region Card (100,100) {
+    layer Common { rect r (0,0,30,25) }
+    layer Extra {}
+    default state View { Common Extra }
+    state Other { Common }
+  }`;
+  const options = { history: new EditorHistory(), onChange() {} };
+  const session = new EditorSession(source, options, {});
+  session.resolveDocument();
+  const history = session.createHistory();
+  await history.apply({ op: "update", target: "Card.Common.r", dx: 5 });
+  const moved = session.data;
+  session.editLayers(session.resolveDocument().layers.filter(layer => layer.id !== "Common"));
+  const edited = session.data;
+  assert.deepEqual(session.read().states.map(state => state.layers), [["Extra"], ["Common"]]);
+  session.commitSource(edited + "\n");
+  const reopened = new EditorSession(session.data, options, {});
+  const next = reopened.createHistory();
+  for (const previous of [edited, moved, source]) {
+    assert.ok(await next.apply("undo"));
+    assert.equal(reopened.data, previous);
+  }
+  assert.equal(await next.apply("undo"), false);
+  assert.ok(await next.apply("redo"));
+  assert.equal(reopened.data, moved);
+  reopened.setSource(source + "\n");
+  assert.deepEqual(next.status(), { undo: false, redo: false });
+  assert.equal(await history.apply("undo"), false);
+  assert.throws(() => session.commitSource(edited), /文档已更改/);
+  assert.equal(options.history.source, reopened.data);
+});
+
+test("the initial editor view includes ordinary layers when no default state is declared", () => {
+  const session = new EditorSession(`region A (10,10) {
+    layer Main {} layer Extra {} portal Menu (0,0,10,10) {}
+    state Open { Main Menu }
+  }`, { onChange() {} }, {});
+  assert.deepEqual(session.resolveDocument().layers.map(l => l.id), ["Main", "Extra"]);
+  session.setActiveState("Open");
+  assert.deepEqual(session.resolveDocument().layers.map(l => l.id), ["Menu", "Main"]);
+});

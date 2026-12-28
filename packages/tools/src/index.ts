@@ -151,7 +151,7 @@ export const toolDefinitions = {
     name: "lloom.check",
     annotations: localReadOnly,
     description: "Check layout diagnostics for a file or an unsaved proposal. When given a target, check its containing Region.",
-    inputSchema: object({ file, proposalId, target, ...layoutSize }, []),
+    inputSchema: object({ file, proposalId, target, state, ...layoutSize }, []),
     outputSchema: object({
       revision: string,
       rows: diagnosticRows,

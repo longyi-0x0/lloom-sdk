@@ -12,7 +12,22 @@ export interface EditorSelection {
   index: number;
 }
 
+/** One history per open file. UI mounts may share it while the project stays open. */
+export class EditorHistory {
+  readonly undo: string[] = [];
+  readonly redo: string[] = [];
+  source?: string;
+
+  sync(source: string) {
+    if (source !== this.source) {
+      this.undo.length = this.redo.length = 0;
+      this.source = source;
+    }
+  }
+}
+
 export interface EditorSessionOptions {
+  history?: EditorHistory;
   documentOptions?: DocumentOptions;
   onChange(source: string): void;
 }
@@ -43,6 +58,7 @@ export function visibleLayers(document: Document, stateId?: string) {
 
 export class EditorSession<View extends EditorViewState = EditorViewState> {
   private source: string;
+  private readonly history: EditorHistory;
   private currentRegion = "";
   private parents: { id: string; state: View }[] = [];
   state: View;
@@ -50,6 +66,8 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
 
   constructor(source: string, private readonly options: EditorSessionOptions, private readonly initialState: View) {
     this.source = source;
+    this.history = options.history ?? new EditorHistory();
+    this.history.sync(source);
     this.state = { ...initialState };
   }
 
@@ -60,6 +78,7 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
   setSource(source: string) {
     if (source === this.source) return false;
     this.source = source;
+    this.history.sync(source);
     this.selection = undefined;
     return true;
   }
@@ -87,7 +106,7 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
     }
     this.currentRegion = document.id;
     const stateId = this.state.stateId === "" ? "" :
-      document.states.find(state => state.id === this.state.stateId)?.id ?? resolveStateId(document) ?? document.states[0]?.id;
+      document.states.find(state => state.id === this.state.stateId)?.id ?? resolveStateId(document) ?? "";
     const layers = visibleLayers(document, stateId);
     const layerId = layers.find(layer => layer.id === this.state.layerId)?.id ?? layers[0]?.id ?? "";
     this.state = { ...this.state, stateId, layerId };
@@ -117,6 +136,7 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
 
   setActiveState(id: string) {
     const document = this.read();
+    this.currentRegion = document.id;
     const state = document.states.find(state => state.id === id);
     if (id && !state) throw new Error("未知状态 id：" + id);
     const layers = visibleLayers(document, id);
@@ -138,6 +158,13 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
   }
 
   commitSource(source: string) {
+    this.commit(source, "edit");
+  }
+
+  private commit(source: string, action: "edit" | "undo" | "redo") {
+    if (this.source === source) return;
+    if (this.history.source !== this.source) throw new Error("文档已更改，请重新打开后再编辑。");
+    const { undo, redo } = this.history;
     const previous = this.source;
     this.source = source;
     try {
@@ -146,6 +173,17 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
       if (this.source === source) this.source = previous;
       throw error;
     }
+    if (this.source !== source) return;
+    if (action === "undo") {
+      undo.pop();
+      redo.push(previous);
+    } else {
+      if (action === "redo") redo.pop();
+      else redo.length = 0;
+      undo.push(previous);
+      if (undo.length > 100) undo.shift();
+    }
+    this.history.source = source;
   }
 
   editLayers(edited: readonly (Pick<Layer, "id" | "name"> & Partial<Pick<Layer, "elements">>)[]) {
@@ -177,39 +215,22 @@ export class EditorSession<View extends EditorViewState = EditorViewState> {
   }
 
   createHistory() {
-    const undo: string[] = [];
-    const redo: string[] = [];
-    let historySource = this.source;
-    const resetIfSourceChanged = () => {
-      if (historySource === this.source) return;
-      undo.length = redo.length = 0;
-      historySource = this.source;
-    };
+    const { undo, redo } = this.history;
     return {
-      status: () => {
-        resetIfSourceChanged();
-        return { undo: undo.length > 0, redo: redo.length > 0 };
-      },
+      status: () => ({ undo: undo.length > 0, redo: redo.length > 0 }),
       apply: async (change: Operation | "undo" | "redo", isActive: () => boolean = () => true) => {
-        if (!isActive()) return false;
-        resetIfSourceChanged();
+        if (!isActive() || this.history.source !== this.source) return false;
         const source = this.source;
         if (typeof change === "string") {
-          const [from, to] = change === "undo" ? [undo, redo] : [redo, undo];
-          const next = from.at(-1);
+          const next = (change === "undo" ? undo : redo).at(-1);
           if (next === undefined) return false;
-          this.commitSource(next);
-          from.pop();
-          to.push(source);
+          readDocument(next, undefined, this.options.documentOptions);
+          this.commit(next, change);
         } else {
           const proposal = await proposePatch({ source, baseRevision: await revision(source), operations: [change] }, undefined, this.options.documentOptions);
-          if (!isActive() || this.source !== source) return false;
+          if (!isActive() || this.source !== source || this.history.source !== source) return false;
           this.commitSource(proposal.after);
-          undo.push(source);
-          if (undo.length > 100) undo.shift();
-          redo.length = 0;
         }
-        historySource = this.source;
         return true;
       },
     };
