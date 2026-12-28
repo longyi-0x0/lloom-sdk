@@ -95,7 +95,7 @@ const layoutSize = {
   height: { ...number, exclusiveMinimum: 0, description: "Override the Region layout height." },
 };
 const layoutChecks = ["overlap", "spacing", "alignment", "occlusion", "text-overflow"];
-const guideTopic = { enum: ["project", "design", "composition", "editing", "verification"] };
+const guideTopic = { enum: ["project", "design", "composition", "editing", "verification", "refactor"] };
 const annotation = { type: "object", properties: {
   name: string, argument: { type: ["string", "object"] }, conditional: { type: "boolean" },
 }, required: ["name"], additionalProperties: false };
@@ -130,7 +130,7 @@ const diagnosticRows = { type: "array", items: object({
 export const toolDefinitions = {
   guide: {
     name: "lloom.guide",
-    description: "Get a single-file starter or one bundled reference. Use project for lloom.design.json, @setState and event-driven page flows, design for UI review, composition for DSL, default state and on events, editing for scoped patches, verification for batch previews.",
+    description: "Get a single-file starter or one bundled reference. Use project for lloom.design.json, @setState and event-driven page flows, design for UI review, composition for DSL, refactor for direct source edits and state/event migration, editing for scoped patches, verification for batch previews.",
     annotations: localReadOnly,
     inputSchema: object({ topic: guideTopic }, []),
     outputSchema: {
