@@ -161,7 +161,7 @@ export const toolDefinitions = {
     name: "lloom.outline",
     annotations: localReadOnly,
     description: "List Regions, layers and named elements. Reuse returned targets and revision for inspect and propose. A target selects its containing Region.",
-    inputSchema: object({ file, target, depth: { ...index, maximum: 5, description: "Default 1. Use 2 to include anonymous elements and expand instances." } }, ["file"]),
+    inputSchema: object({ file, target, depth: { ...index, maximum: 5, description: "Default 0. Use 1 for layers and named elements. Use 2 to include anonymous elements and expand instances." } }, ["file"]),
     outputSchema: object({
       revision: string,
       rows: { type: "array", items: outlineRow },
